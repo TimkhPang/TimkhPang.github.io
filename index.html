@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Timothy Pang — IT & Cybersecurity Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0a0a0f;
+--bg2:#111118;
+--bg3:#16161f;
+--surface:#1c1c28;
+--surface2:#232334;
+--border:#2a2a3a;
+--border2:#3a3a50;
+--text:#e8e8f0;
+--text2:#9898b0;
+--text3:#5a5a78;
+--accent:#6c8fff;
+--accent2:#4a6fff;
+--green:#4ade80;
+--green2:#22c55e;
+--amber:#fbbf24;
+--red:#f87171;
+--teal:#2dd4bf;
+--font:'DM Sans',sans-serif;
+--mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-size:15px;font-weight:500;color:var(--text);letter-spacing:-0.02em}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;letter-spacing:0.02em;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent);color:#fff;padding:7px 18px;border-radius:6px;font-size:13px;font-weight:500;text-decoration:none;transition:opacity 0.2s}
+.nav-cta:hover{opacity:0.85}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;max-width:1100px;margin:0 auto}
+.hero-grid{display:grid;grid-template-columns:1fr 380px;gap:4rem;align-items:center;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(108,143,255,0.1);border:1px solid rgba(108,143,255,0.25);border-radius:100px;padding:5px 14px 5px 10px;font-size:12px;color:var(--accent);margin-bottom:1.5rem;font-family:var(--mono)}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:300;line-height:1.15;letter-spacing:-0.04em;margin-bottom:1.25rem}
+.hero h1 strong{font-weight:500;color:#fff}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-desc{font-size:16px;color:var(--text2);line-height:1.7;max-width:480px;margin-bottom:2rem;font-weight:300}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#fff;padding:11px 24px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--text);padding:11px 24px;border-radius:8px;font-size:14px;font-weight:400;text-decoration:none;border:1px solid var(--border2);transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.hero-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;position:relative}
+.hero-card::before{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,rgba(108,143,255,0.08) 0%,transparent 60%);pointer-events:none}
+.profile-row{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--teal));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:#fff;flex-shrink:0}
+.profile-name{font-size:15px;font-weight:500}
+.profile-title{font-size:12px;color:var(--text2)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem}
+.tag{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--text2);font-family:var(--mono)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--bg3);border-radius:8px;padding:12px;text-align:center}
+.stat-val{font-size:18px;font-weight:500;color:#fff}
+.stat-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* SECTIONS */
+section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-label{font-size:11px;font-family:var(--mono);color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem}
+.section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:300;letter-spacing:-0.03em;margin-bottom:0.75rem}
+.section-title strong{font-weight:500}
+.section-desc{color:var(--text2);font-size:15px;max-width:540px;line-height:1.7;margin-bottom:3rem}
+.divider{border:none;border-top:1px solid var(--border);margin:0}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:border-color 0.2s}
+.skill-card:hover{border-color:var(--border2)}
+.skill-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:1rem}
+.skill-icon.blue{background:rgba(108,143,255,0.15);color:var(--accent)}
+.skill-icon.green{background:rgba(74,222,128,0.12);color:var(--green)}
+.skill-icon.amber{background:rgba(251,191,36,0.12);color:var(--amber)}
+.skill-icon.teal{background:rgba(45,212,191,0.12);color:var(--teal)}
+.skill-card h3{font-size:13px;font-weight:500;margin-bottom:0.5rem}
+.skill-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:0.75rem}
+.pill{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:3px 8px;font-size:11px;color:var(--text2);font-family:var(--mono)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem}
+.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:all 0.25s;position:relative;overflow:hidden}
+.proj-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.proj-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--teal));opacity:0;transition:opacity 0.25s}
+.proj-card:hover::after{opacity:1}
+.proj-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.proj-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.proj-links{display:flex;gap:8px}
+.proj-link{width:28px;height:28px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text2);text-decoration:none;transition:all 0.2s}
+.proj-link:hover{border-color:var(--accent);color:var(--accent)}
+.proj-title{font-size:15px;font-weight:500;margin-bottom:0.4rem}
+.proj-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:1rem}
+.proj-stack{display:flex;flex-wrap:wrap;gap:5px}
+.stack-tag{background:rgba(108,143,255,0.1);border:1px solid rgba(108,143,255,0.2);border-radius:4px;padding:2px 8px;font-size:11px;color:var(--accent);font-family:var(--mono)}
+
+/* EXPERIENCE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
+.timeline-item{position:relative;margin-bottom:2.5rem;padding-left:1.5rem}
+.timeline-dot{position:absolute;left:-2rem;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 3px var(--accent2),0 0 12px rgba(108,143,255,0.4)}
+.timeline-date{font-size:11px;color:var(--text3);font-family:var(--mono);margin-bottom:0.4rem}
+.timeline-role{font-size:16px;font-weight:500;margin-bottom:0.2rem}
+.timeline-org{font-size:13px;color:var(--accent);margin-bottom:0.75rem}
+.timeline-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.timeline-list li{font-size:13px;color:var(--text2);display:flex;gap:10px;line-height:1.5}
+.timeline-list li::before{content:'→';color:var(--accent);flex-shrink:0;font-size:11px;margin-top:2px}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.cert-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;gap:1rem;align-items:flex-start;transition:border-color 0.2s}
+.cert-card:hover{border-color:var(--accent)}
+.cert-icon{width:42px;height:42px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px}
+.cert-icon.comptia{background:rgba(234,179,8,0.15);color:#eab308}
+.cert-icon.sheridan{background:rgba(108,143,255,0.15);color:var(--accent)}
+.cert-icon.utoronto{background:rgba(45,212,191,0.15);color:var(--teal)}
+.cert-name{font-size:14px;font-weight:500;margin-bottom:3px}
+.cert-org{font-size:12px;color:var(--text2)}
+.cert-status{display:inline-block;margin-top:6px;font-size:10px;background:rgba(74,222,128,0.12);color:var(--green);border:1px solid rgba(74,222,128,0.2);border-radius:4px;padding:2px 8px;font-family:var(--mono)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.contact-info h3{font-size:1.4rem;font-weight:300;letter-spacing:-0.02em;margin-bottom:1rem}
+.contact-info h3 strong{font-weight:500}
+.contact-info p{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:1.5rem}
+.contact-links{display:flex;flex-direction:column;gap:10px}
+.contact-link{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-decoration:none;color:var(--text);font-size:13px;transition:all 0.2s}
+.contact-link:hover{border-color:var(--accent);transform:translateX(3px)}
+.contact-link-icon{width:30px;height:30px;border-radius:7px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.contact-form{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:12px;color:var(--text2);margin-bottom:6px;font-family:var(--mono)}
+.form-group input,.form-group textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--text);font-family:var(--font);transition:border-color 0.2s;resize:none}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--accent)}
+.form-group textarea{height:100px}
+.form-submit{width:100%;background:var(--accent);color:#fff;border:none;padding:12px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s}
+.form-submit:hover{background:var(--accent2)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--text3);font-size:12px}
+footer span{color:var(--accent)}
+
+/* SCROLL FADE IN */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+/* GRID DECORATIONS */
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 20% 20%,rgba(108,143,255,0.04) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(45,212,191,0.03) 0%,transparent 50%)}
+
+@media(max-width:768px){
+.hero-grid{grid-template-columns:1fr;gap:2rem}
+.contact-grid{grid-template-columns:1fr}
+.nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TP<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for opportunities
+      </div>
+      <h1>
+        <strong>Timothy Pang</strong><br />
+        IT Support & <em>Cybersecurity</em><br />
+        <span style="color:var(--text2);font-weight:300">Professional</span>
+      </h1>
+      <p class="hero-desc">
+        CompTIA Security+ certified IT professional with hands-on experience in endpoint support, network troubleshooting, SIEM analysis, and threat detection — based in Mississauga, ON.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Projects →</a>
+        <a href="https://github.com/TimkhPang" target="_blank" class="btn-secondary">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="profile-row">
+        <div class="avatar">TP</div>
+        <div>
+          <div class="profile-name">Timothy Pang</div>
+          <div class="profile-title">Mississauga, ON · Canada</div>
+        </div>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">CompTIA Security+</span>
+        <span class="tag">Windows 10/11</span>
+        <span class="tag">SIEM / Splunk</span>
+        <span class="tag">TCP/IP · DNS</span>
+        <span class="tag">Active Directory</span>
+        <span class="tag">Penetration Testing</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-val">3+</div><div class="stat-lbl">Years IT Support</div></div>
+        <div class="stat"><div class="stat-val">6</div><div class="stat-lbl">Security Projects</div></div>
+        <div class="stat"><div class="stat-val">Sec+</div><div class="stat-lbl">Certified Active</div></div>
+        <div class="stat"><div class="stat-val">32</div><div class="stat-lbl">GitHub Repos</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about" class="fade-in">
+  <div class="section-label">01 · About</div>
+  <h2 class="section-title">Career built on <strong>solving problems</strong></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+    <div>
+      <p style="color:var(--text2);font-size:15px;line-height:1.8;margin-bottom:1rem">
+        I'm an IT and cybersecurity professional with a hybrid background spanning enterprise airport operations and hands-on technical support. My time at GTA Dnata sharpened the ability to perform under pressure, coordinate cross-functionally, and triage high-volume incidents — skills that translate directly to enterprise IT environments.
+      </p>
+      <p style="color:var(--text2);font-size:15px;line-height:1.8">
+        Since shifting fully into IT, I've completed an Advanced Diploma in Internet Communications Technology at Sheridan College, earned the University of Toronto Cybersecurity Certificate, and hold an active CompTIA Security+ certification. I'm actively building projects in SIEM, threat detection, digital forensics, and endpoint hardening.
+      </p>
+    </div>
+    <div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem">
+        <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:1rem">TARGETING ROLES</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="color:var(--green);font-size:12px">▸</span> Security Analyst</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="color:var(--green);font-size:12px">▸</span> IT Support / Service Desk</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="color:var(--green);font-size:12px">▸</span> Systems Administrator</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="color:var(--green);font-size:12px">▸</span> Technical Support Specialist</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="color:var(--green);font-size:12px">▸</span> Cybersecurity Analyst (Jr.)</div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem">
+        <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:0.75rem">LOCATION & AVAILABILITY</div>
+        <div style="font-size:14px;color:var(--text2)">📍 Mississauga, ON (GTA)</div>
+        <div style="font-size:14px;color:var(--text2);margin-top:6px">✉️ timpang98@gmail.com</div>
+        <div style="font-size:14px;color:var(--text2);margin-top:6px">🔗 linkedin.com/in/timkhpang</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills" class="fade-in">
+  <div class="section-label">02 · Technical Skills</div>
+  <h2 class="section-title">What I <strong>work with</strong></h2>
+  <p class="section-desc">A focused toolkit built across endpoint support, network infrastructure, and security operations.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon blue">🖥</div>
+      <h3>Endpoint & OS Support</h3>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">Windows 10/11 administration, hardware diagnostics, software deployment, and performance optimization across PC, laptop, and peripheral environments.</div>
+      <div class="skill-pills">
+        <span class="pill">Windows 10/11</span>
+        <span class="pill">Hardware</span>
+        <span class="pill">Remote Support</span>
+        <span class="pill">Incident Resolution</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon teal">🌐</div>
+      <h3>Networking & Connectivity</h3>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">TCP/IP stack troubleshooting, DNS and DHCP configuration, Wi-Fi diagnostics, and structured resolution of connectivity failures.</div>
+      <div class="skill-pills">
+        <span class="pill">TCP/IP</span>
+        <span class="pill">DNS</span>
+        <span class="pill">DHCP</span>
+        <span class="pill">Wi-Fi</span>
+        <span class="pill">NSLookup</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon amber">🔒</div>
+      <h3>Cybersecurity & SIEM</h3>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">SIEM-based threat analysis using Splunk, log investigation, incident response, vulnerability assessment, and penetration testing using industry-standard tooling.</div>
+      <div class="skill-pills">
+        <span class="pill">Splunk</span>
+        <span class="pill">SIEM</span>
+        <span class="pill">Burp Suite</span>
+        <span class="pill">Wireshark</span>
+        <span class="pill">Metasploit</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon green">🧪</div>
+      <h3>Digital Forensics & Cloud</h3>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">Mobile forensic analysis using Autopsy, evidence extraction, chain-of-custody documentation, and cloud infrastructure deployment via Microsoft Azure.</div>
+      <div class="skill-pills">
+        <span class="pill">Autopsy</span>
+        <span class="pill">Azure</span>
+        <span class="pill">Active Directory</span>
+        <span class="pill">ServiceNow</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects" class="fade-in">
+  <div class="section-label">03 · Featured Projects</div>
+  <h2 class="section-title">Work that <strong>demonstrates capability</strong></h2>
+  <p class="section-desc">Hands-on security and infrastructure projects spanning SIEM analysis, penetration testing, cloud deployment, and digital forensics.</p>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon" style="background:rgba(251,191,36,0.15);font-size:20px">📊</div>
+        <div class="proj-links">
+          <a href="https://github.com/TimkhPang/SIEM-Incident-Response-Dashboard" target="_blank" class="proj-link" title="GitHub">↗</a>
+        </div>
+      </div>
+      <div class="proj-title">SIEM Incident Response Dashboard</div>
+      <div class="proj-desc">Built a Splunk-based security monitoring dashboard ingesting Windows Event Logs and Apache access logs to establish behavioral baselines. Configured threshold alerts to detect anomalous activity exceeding normal patterns, simulating a real SOC workflow for proactive incident escalation.</div>
+      <div class="proj-stack">
+        <span class="stack-tag">Splunk</span>
+        <span class="stack-tag">Windows Logs</span>
+        <span class="stack-tag">Apache Logs</span>
+        <span class="stack-tag">SIEM</span>
+        <span class="stack-tag">Alerting</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon" style="background:rgba(248,113,113,0.15);font-size:20px">🚩</div>
+        <div class="proj-links">
+          <a href="https://github.com/TimkhPang/Vulnerability-Penetration-CTF" target="_blank" class="proj-link" title="GitHub">↗</a>
+        </div>
+      </div>
+      <div class="proj-title">Penetration Testing CTF Lab</div>
+      <div class="proj-desc">Simulated a full penetration test engagement against a vulnerable web application and server. Applied OWASP-aligned methodology using Burp Suite, Nmap, and Metasploit to identify, exploit, and document vulnerabilities — completing all flag objectives from enumeration through post-exploitation.</div>
+      <div class="proj-stack">
+        <span class="stack-tag">Burp Suite</span>
+        <span class="stack-tag">Metasploit</span>
+        <span class="stack-tag">Nmap</span>
+        <span class="stack-tag">OWASP</span>
+        <span class="stack-tag">DVWA</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon" style="background:rgba(45,212,191,0.15);font-size:20px">🔬</div>
+        <div class="proj-links">
+          <a href="https://github.com/TimkhPang/Digital-Forensics" target="_blank" class="proj-link" title="GitHub">↗</a>
+        </div>
+      </div>
+      <div class="proj-title">Mobile Digital Forensics Investigation</div>
+      <div class="proj-desc">Conducted a simulated forensic investigation on a mobile device image using Autopsy. Extracted call records, emails, GPS coordinates, and deleted files while maintaining proper chain-of-custody documentation. Produced a structured evidence report aligned with real-world forensic investigation protocols.</div>
+      <div class="proj-stack">
+        <span class="stack-tag">Autopsy</span>
+        <span class="stack-tag">Forensics</span>
+        <span class="stack-tag">Evidence Extraction</span>
+        <span class="stack-tag">Chain of Custody</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon" style="background:rgba(108,143,255,0.15);font-size:20px">☁️</div>
+        <div class="proj-links">
+          <a href="https://github.com/TimkhPang/Website-With-Azure-Cloud" target="_blank" class="proj-link" title="GitHub">↗</a>
+        </div>
+      </div>
+      <div class="proj-title">Azure Cloud Website Deployment</div>
+      <div class="proj-desc">Deployed and configured a fully functional blog website on Microsoft Azure using Azure Free Domain Services. Configured SSL/TLS certificates, validated DNS propagation with NSLookup, and applied HTML/CSS front-end. Documented the full provisioning workflow as a repeatable cloud deployment reference.</div>
+      <div class="proj-stack">
+        <span class="stack-tag">Microsoft Azure</span>
+        <span class="stack-tag">SSL/TLS</span>
+        <span class="stack-tag">DNS</span>
+        <span class="stack-tag">NSLookup</span>
+        <span class="stack-tag">HTML/CSS</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon" style="background:rgba(74,222,128,0.12);font-size:20px">🕵️</div>
+        <div class="proj-links">
+          <a href="https://github.com/TimkhPang/SPLUNK" target="_blank" class="proj-link" title="GitHub">↗</a>
+        </div>
+      </div>
+      <div class="proj-title">Splunk Log Analysis & Anomaly Detection</div>
+      <div class="proj-desc">Ingested structured CSV log data into Splunk and used SPL (Search Processing Language) queries to identify deviations, failed authentication attempts, and network irregularities. Visualized findings with custom dashboards to surface actionable intelligence for a simulated SOC review.</div>
+      <div class="proj-stack">
+        <span class="stack-tag">Splunk</span>
+        <span class="stack-tag">SPL</span>
+        <span class="stack-tag">Log Analysis</span>
+        <span class="stack-tag">Dashboards</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon" style="background:rgba(248,113,113,0.12);font-size:20px">🌐</div>
+        <div class="proj-links">
+          <a href="https://github.com/TimkhPang/Web-App-Vulnerabilities" target="_blank" class="proj-link" title="GitHub">↗</a>
+        </div>
+      </div>
+      <div class="proj-title">Web Application Vulnerability Assessment</div>
+      <div class="proj-desc">Performed structured web application security testing on DVWA and bWAPP using Burp Suite to identify SQLi, XSS, and CSRF vulnerabilities. Documented each finding with severity ratings, proof-of-concept evidence, and recommended remediation steps following OWASP Top 10 methodology.</div>
+      <div class="proj-stack">
+        <span class="stack-tag">Burp Suite</span>
+        <span class="stack-tag">DVWA</span>
+        <span class="stack-tag">bWAPP</span>
+        <span class="stack-tag">SQLi</span>
+        <span class="stack-tag">XSS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-in">
+  <div class="section-label">04 · Experience</div>
+  <h2 class="section-title">Professional <strong>history</strong></h2>
+  <p class="section-desc">A track record of operational discipline, high-volume incident management, and adaptability under pressure.</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2023 — Present</div>
+      <div class="timeline-role">End User Support Technician</div>
+      <div class="timeline-org">Independent · Mississauga, ON</div>
+      <ul class="timeline-list">
+        <li>Resolved 15+ monthly Windows endpoint and connectivity incidents maintaining system stability</li>
+        <li>Diagnosed and resolved hardware, software, and peripheral failures for end users in home/SMB environments</li>
+        <li>Restored network access by troubleshooting TCP/IP stack, DNS resolution, and Wi-Fi configuration failures</li>
+        <li>Enabled mobile productivity by resolving Android/iOS email, app, and account configuration issues</li>
+        <li>Managed structured incident workflows aligned with ITSM and ServiceNow-style ticketing practices</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,0.3),0 0 12px rgba(45,212,191,0.3)"></div>
+      <div class="timeline-date">2017 — 2022</div>
+      <div class="timeline-role">Passenger Service Agent</div>
+      <div class="timeline-org">GTA Dnata · Toronto Pearson International Airport</div>
+      <ul class="timeline-list">
+        <li>Processed 100+ daily passenger service transactions under strict time pressure and regulatory requirements</li>
+        <li>Reduced escalation delays through structured cross-team coordination with operations, ground crews, and airlines</li>
+        <li>Maintained service accuracy while triaging competing priorities during peak disruption periods</li>
+        <li>Developed crisis communication and stakeholder management skills directly applicable to enterprise IT support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CERTS & EDUCATION -->
+<section class="fade-in">
+  <div class="section-label">05 · Credentials</div>
+  <h2 class="section-title">Education & <strong>Certifications</strong></h2>
+  <p class="section-desc">Formal credentials validating both technical breadth and security depth.</p>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon comptia">🛡</div>
+      <div>
+        <div class="cert-name">CompTIA Security+</div>
+        <div class="cert-org">CompTIA · Vendor Neutral</div>
+        <div class="cert-status">Active · Certified</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon utoronto">🔐</div>
+      <div>
+        <div class="cert-name">Cybersecurity Certificate</div>
+        <div class="cert-org">University of Toronto Boot Camp</div>
+        <div class="cert-status">Completed</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon sheridan">🎓</div>
+      <div>
+        <div class="cert-name">Advanced Diploma — ICT</div>
+        <div class="cert-org">Sheridan College · 2022</div>
+        <div class="cert-status">Internet Communications Technology</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+  <div class="section-label">06 · Contact</div>
+  <h2 class="section-title">Let's <strong>connect</strong></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Open to <strong>new opportunities</strong></h3>
+      <p>I'm actively seeking IT support, service desk, systems administration, and cybersecurity roles across the Greater Toronto Area. If you're looking for someone with technical depth, operational experience, and a drive to grow — let's talk.</p>
+      <div class="contact-links">
+        <a href="mailto:timpang98@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <span>timpang98@gmail.com</span>
+        </a>
+        <a href="https://linkedin.com/in/timkhpang" target="_blank" class="contact-link">
+          <div class="contact-link-icon" style="color:var(--accent)">in</div>
+          <span>linkedin.com/in/timkhpang</span>
+        </a>
+        <a href="https://github.com/TimkhPang" target="_blank" class="contact-link">
+          <div class="contact-link-icon">⌥</div>
+          <span>github.com/TimkhPang</span>
+        </a>
+        <a href="tel:4165290327" class="contact-link">
+          <div class="contact-link-icon">📞</div>
+          <span>(416) 529-0327</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>NAME</label>
+        <input type="text" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label>EMAIL</label>
+        <input type="email" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label>MESSAGE</label>
+        <textarea placeholder="Tell me about the opportunity..."></textarea>
+      </div>
+      <button class="form-submit" onclick="this.textContent='Message sent ✓';this.style.background='var(--green2)'">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="max-width:1100px;margin:0 auto">
+    Built with intention by <span>Timothy Pang</span> · Mississauga, ON · 2026
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
